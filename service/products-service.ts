@@ -1,7 +1,7 @@
 import { Product } from "@/app/api/products/data";
 
 //implemntar las funciones para consumir los endpoints de api/products
-const API_BASE_URL = "http://localhost:3000/api/";
+const API_BASE_URL = "${getBaseUrl()}";
 
 /**
  * Arma la rurta completa para los endpoints
