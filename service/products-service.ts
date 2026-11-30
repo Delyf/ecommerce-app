@@ -1,14 +1,5 @@
 import { Product } from "@/app/api/products/data";
 
-//implemntar las funciones para consumir los endpoints de api/products
-const API_BASE_URL = "${getBaseUrl()}";
-
-/**
- * Arma la rurta completa para los endpoints
- * @param path 
- * @returns path completo
- */
-
 function getBaseUrl() {
   // En el navegador basta una ruta relativa
   if (typeof window !== "undefined") return "";
@@ -19,12 +10,15 @@ function getBaseUrl() {
   // En tu computadora
   return "http://localhost:3000";
 }
-function getApiUrl(path: string): string{
-    if(!API_BASE_URL){
-        throw new Error("Falta ruta base de la API");
-    }
-   return `${API_BASE_URL.replace(/\/$/,"")}${path}`; 
-} 
+
+/**
+ * Arma la ruta completa para los endpoints
+ * @param path
+ * @returns path completo
+ */
+function getApiUrl(path: string): string {
+  return `${getBaseUrl()}/api${path}`;
+}
 
 /**
  * consumir el endpoint GET:/products
